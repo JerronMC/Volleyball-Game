@@ -27,4 +27,12 @@ main{flex:1;padding:18px 24px;overflow:auto}
 #bt{position:absolute;right:calc(24px + var(--bx)*1px);bottom:calc(24px + var(--by)*1px);display:grid;grid-template-columns:repeat(2,calc(78px*var(--bs)));gap:10px}
 #bt button{height:calc(78px*var(--bs));border-radius:50%;background:#fff3;border:3px solid var(--tcc);color:var(--tcc);padding:0}
 #tc.sw #joy{left:auto;right:calc(24px + var(--jx)*1px)}#tc.sw #bt{right:auto;left:calc(24px + var(--bx)*1px)}
+@media(pointer:coarse),(max-width:900px){
+  #tc[hidden]{display:block!important}
+  #tc{z-index:10}
+  #tc>*{pointer-events:auto!important;opacity:1!important}
+  #joy{width:140px;height:140px;--js:1}
+  #bt{grid-template-columns:repeat(2,78px)}
+  #bt button{height:78px;width:78px}
+}
 @media(max-height:480px){nav{width:150px}nav button{padding:7px}main{padding:10px}}
