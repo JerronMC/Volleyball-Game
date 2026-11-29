@@ -72,7 +72,7 @@ decor(i);const cv=document.createElement('canvas');cv.width=64;cv.height=32;cons
 ball=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv)}));ball.castShadow=true;ball.scale.setScalar(S.bsize);sc.add(ball);
 mk=new THREE.Mesh(new THREE.RingGeometry(.35,.5,24),new THREE.MeshBasicMaterial({color:0xffe14d,side:2}));mk.rotation.x=-Math.PI/2;sc.add(mk)}
 /* ---------- match ---------- */
-function start(){const mp=+$('sm').value,md=D.modes[+$('sd').value],df=D.diff[+$('sf').value],n=+$('sz').value;fs();
+function start(){try{start2()}catch(e){alert('Start error: '+e.message)}}function start2(){const mp=+$('sm').value,md=D.modes[+$('sd').value],df=D.diff[+$('sf').value],n=+$('sz').value;fs();
 if(!R){R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true});cam=new THREE.PerspectiveCamera(60,1,.1,200)}
 G={mp:D.maps[mp],md,df,n,sc:[0,0],run:1,pause:0,over:0,slow:0,t:0,L:{x:0,z:0},M:{x:0,z:0}};B={x:0,y:2,z:0,vx:0,vy:0,vz:0};
 build3D(mp);cam.position.set(-15,7,0);PL=[];
@@ -111,7 +111,7 @@ if(!p.act&&p.cd<=0&&B.y<1&&dh>2.2&&dh<4.5)startAct(p,'dive',L.x-p.x,L.z-p.z)}els
 const dx=tx-p.x,dz=tz-p.z,l=Math.hypot(dx,dz);return l<.15?[0,0]:[dx/l*Math.min(1,l),dz/l*Math.min(1,l)]}
 function press(k){if(!G||!G.run||G.pause||G.over)return;const p=PL.find(p=>p.isP);if(S.assist&&k=='bump'&&B.y>2.4&&G.state=='play')k='spike';startAct(p,k)}
 /* ---------- loop ---------- */
-function loop(now,id){if(id!=LP||!G||!G.run)return;requestAnimationFrame(t=>loop(t,id));if(now-last<1000/+S.fps-2)return;let dt=Math.min(.05,(now-last)/1000);last=now;
+function loop(now,id){try{loop2(now,id)}catch(e){if(!window.LE){window.LE=1;alert('Loop error: '+e.message)}}}function loop2(now,id){if(id!=LP||!G||!G.run)return;requestAnimationFrame(t=>loop(t,id));if(now-last<1000/+S.fps-2)return;let dt=Math.min(.05,(now-last)/1000);last=now;
 fc++;if(now-ft>500){$('fpsd').textContent=Math.round(fc*1000/(now-ft))+' FPS';fc=0;ft=now}
 if(G.slow>0){G.slow-=dt;dt*=.35}FD=dt;if(!G.pause)upd(dt);draw(dt)}
 function upd(dt){const g=14*S.grav*G.md.g;G.t+=dt;
