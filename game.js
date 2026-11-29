@@ -7,10 +7,11 @@ const DUR={bump:.35,set:.35,spike:.5,dive:.6};
 fill('sm',D.maps.map(m=>m.n));fill('sd',D.modes.map(m=>m.n));fill('sf',D.diff.map(m=>m.n),1);
 $('sz').innerHTML=[1,2,3,4,5].map(n=>`<option value=${n}>${n}v${n}</option>`).join('');$('sz').value=2;
 $('un').value=LS.rv_last||'';bc=new BroadcastChannel('rv_chat');bc.onmessage=gren;addEventListener('storage',gren);
-$('li').onclick=()=>auth(0);$('su').onclick=()=>auth(1);$('gu').onclick=()=>{U='Guest';ud=J('rv_guest');init();menu()};
+$('li').onclick=()=>auth(0);$('su').onclick=()=>auth(1);$('gu').onclick=()=>{LS.rv_sess='Guest';U='Guest';ud=J('rv_guest');init();menu()};
 document.querySelectorAll('nav [data-p]').forEach(b=>b.onclick=()=>pick(b.dataset.p));
-$('lo').onclick=()=>{U=null;show('login')};$('go').onclick=start;$('gs').onclick=gsend;$('gi').onkeydown=e=>e.key=='Enter'&&gsend();
-$('fs').onclick=$('fs2').onclick=fs;$('sl').oninput=sset;
+$('lo').onclick=()=>{delete LS.rv_sess;U=null;show('login')};$('go').onclick=start;$('gs').onclick=gsend;$('gi').onkeydown=e=>e.key=='Enter'&&gsend();
+$('fs').onclick=$('fs2').onclick=fs;$('sl').oninput=sset;if(LS.rv_sess){U=LS.rv_sess;ud=U=='Guest'?J('rv_guest'):(J('rv_users')[U]||{}).d;if(ud){init();menu()}}
+
 })();
 const fill=(id,a,v=0)=>{$(id).innerHTML=a.map((n,i)=>`<option value=${i}>${n}</option>`).join('');$(id).value=v};
 const chk=()=>$('rot').hidden=innerWidth>innerHeight;addEventListener('resize',chk);chk();
@@ -19,7 +20,7 @@ const show=id=>document.querySelectorAll('.scr').forEach(e=>e.hidden=e.id!=id);
 async function H(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ronn'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function auth(reg){const n=$('un').value.trim(),p=$('pw').value,e=$('lerr');if(n.length<3||p.length<4)return e.textContent='Use a name of 3+ characters and a password of 4+.';
 const us=J('rv_users'),h=await H(p);if(reg){if(us[n])return e.textContent='That name is taken.';us[n]={h,d:{}}}else if(!us[n]||us[n].h!==h)return e.textContent='Wrong name or password.';
-LS.rv_users=JSON.stringify(us);LS.rv_last=n;U=n;ud=us[n].d;e.textContent='';init();menu()}
+LS.rv_users=JSON.stringify(us);LS.rv_last=n;LS.rv_sess=n;U=n;ud=us[n].d;e.textContent='';init();menu()}
 function init(){ud.rank??=100;ud.w??=0;ud.l??=0;ud.s??={};defs=[];S={};let g='';
 D.settings.forEach(r=>{if(r[0]=='#'){g=r.slice(1);return}const[id,l,t,d,x]=r.split('|');defs.push({id,l,t,x,g});S[id]=t=='c'?d=='1':t=='s'?+d:d});
 Object.assign(S,ud.s);if(ud.s.tcshow===undefined)S.tcshow=matchMedia('(pointer:coarse)').matches;applyS()}
